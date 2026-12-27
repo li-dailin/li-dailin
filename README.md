@@ -1,22 +1,17 @@
 ## Hi, I'm Dailin
 
-M.S. student working on systems performance modeling, and efficient ML inference.
+I'm a master's student working on systems performance modeling and efficient ML inference.
 
 ### GPU Performance Modeling
 
-| | | |
-| :-: | :-: | :-- |
-| [hopper-gemm-perf-model](https://github.com/li-dailin/hopper-gemm-perf-model) | [C++17 · Triton](https://github.com/li-dailin/hopper-gemm-perf-model) | Analytical SM90 CTA/pipeline latency model and Triton vs. cuBLAS benchmark on H200. |
-<!-- Add rows below once PRs are opened:
-| [Triton](https://github.com/triton-lang/triton) | [#XXXX](https://github.com/triton-lang/triton/pull/XXXX) | Fold first-iteration `tl.dot` branches in TTIR to preserve Hopper/Blackwell pipelining. |
-| [Triton Proton](https://github.com/triton-lang/triton) | [#XXXX](https://github.com/triton-lang/triton/pull/XXXX) | Parameterize SM80 peak FLOPS by SM count and clock rate instead of hardcoding A100. |
--->
+| Project | Code | What I worked on |
+| :-- | :-- | :-- |
+| [Hopper GEMM](https://github.com/li-dailin/hopper-gemm-perf-model) | C++17 · Triton | Modeled CTA residency and asynchronous pipelines on SM90. Compared predictions with H200 measurements and benchmarked the kernels against cuBLAS. |
+| [Triton](https://github.com/triton-lang/triton) | [PR #13423](https://github.com/triton-lang/triton/pull/13423) · Open | Folded redundant first-iteration dot branches in TTIR. Checked WGMMA waits on SM90 and TMEM traffic on SM100 through offline compilation. |
 
 ### LLM Inference Systems
 
-| | | |
-| :-: | :-: | :-- |
-| [sglang-hicache-stateful-replay](https://github.com/li-dailin/sglang-hicache-stateful-replay) | [Python](https://github.com/li-dailin/sglang-hicache-stateful-replay) | Prefix-tree cache warm-up synthesis and paired TTFT evaluation for SGLang HiCache. |
-<!-- Add rows below once PRs are opened:
-| [FlashInfer](https://github.com/flashinfer-ai/flashinfer) | [#XXXX](https://github.com/flashinfer-ai/flashinfer/pull/XXXX) | Allow `qo_seqlen > kv_seqlen` in non-causal `attention_flops`. |
--->
+| Project | Code | What I worked on |
+| :-- | :-- | :-- |
+| [SGLang HiCache replay](https://github.com/li-dailin/sglang-hicache-stateful-replay) | Python | Reconstructed prefix cache state from request traces and measured how closely replay reproduced time to first token on an RTX 4090. |
+| [FlashInfer](https://github.com/flashinfer-ai/flashinfer) | [PR #11358](https://github.com/flashinfer-ai/flashinfer/pull/11358) · Open | Fixed non-causal attention FLOP accounting for query sequences longer than the KV sequence and added regression tests. |
